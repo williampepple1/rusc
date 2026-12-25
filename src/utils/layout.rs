@@ -1,79 +1,84 @@
-pub fn generate_margin_utilities() -> String {
-    let spacings = vec![0, 1, 2, 3, 4, 5];
+use super::theme::{HEIGHT_EXTRAS, SIZING_EXTRAS, SPACING, rule};
+
+fn spacing_box(prefix: &str, properties: &[&str]) -> String {
     let mut css = String::new();
-
-    for val in spacings {
-        let px = val * 4;
-        css.push_str(&format!(".m-{} {{ margin: {}px; }}\n", px, px));
-        css.push_str(&format!(".mt-{} {{ margin-top: {}px; }}\n", px, px));
-        css.push_str(&format!(".mr-{} {{ margin-right: {}px; }}\n", px, px));
-        css.push_str(&format!(".mb-{} {{ margin-bottom: {}px; }}\n", px, px));
-        css.push_str(&format!(".ml-{} {{ margin-left: {}px; }}\n", px, px));
-        css.push_str(&format!(".mx-{} {{ margin-left: {}px; margin-right: {}px; }}\n", px, px, px));
-        css.push_str(&format!(".my-{} {{ margin-top: {}px; margin-bottom: {}px; }}\n", px, px, px));
+    for (name, value) in SPACING {
+        let decls = properties
+            .iter()
+            .map(|property| format!("{property}: {value};"))
+            .collect::<Vec<_>>()
+            .join(" ");
+        css.push_str(&rule(&format!("{prefix}-{name}"), &decls));
     }
-
     css
 }
 
+pub fn generate_margin_utilities() -> String {
+    let mut css = String::new();
+    css.push_str(&spacing_box("m", &["margin"]));
+    css.push_str(&spacing_box("mt", &["margin-top"]));
+    css.push_str(&spacing_box("mr", &["margin-right"]));
+    css.push_str(&spacing_box("mb", &["margin-bottom"]));
+    css.push_str(&spacing_box("ml", &["margin-left"]));
+    css.push_str(&spacing_box("mx", &["margin-left", "margin-right"]));
+    css.push_str(&spacing_box("my", &["margin-top", "margin-bottom"]));
+    css.push_str(&rule("mx-auto", "margin-left: auto; margin-right: auto;"));
+    css.push_str(&rule("my-auto", "margin-top: auto; margin-bottom: auto;"));
+    css.push_str(&rule("mt-auto", "margin-top: auto;"));
+    css.push_str(&rule("mr-auto", "margin-right: auto;"));
+    css.push_str(&rule("mb-auto", "margin-bottom: auto;"));
+    css.push_str(&rule("ml-auto", "margin-left: auto;"));
+    css.push_str(&rule("m-auto", "margin: auto;"));
+    css
+}
 
 pub fn generate_padding_utilities() -> String {
-    let spacings = vec![0, 1, 2, 3, 4, 5];
     let mut css = String::new();
+    css.push_str(&spacing_box("p", &["padding"]));
+    css.push_str(&spacing_box("pt", &["padding-top"]));
+    css.push_str(&spacing_box("pr", &["padding-right"]));
+    css.push_str(&spacing_box("pb", &["padding-bottom"]));
+    css.push_str(&spacing_box("pl", &["padding-left"]));
+    css.push_str(&spacing_box("px", &["padding-left", "padding-right"]));
+    css.push_str(&spacing_box("py", &["padding-top", "padding-bottom"]));
+    css
+}
 
-    for val in spacings {
-        let px = val * 4;
-        css.push_str(&format!(".p-{} {{ padding: {}px; }}\n", px, px));
-        css.push_str(&format!(".pt-{} {{ padding-top: {}px; }}\n", px, px));
-        css.push_str(&format!(".pr-{} {{ padding-right: {}px; }}\n", px, px));
-        css.push_str(&format!(".pb-{} {{ padding-bottom: {}px; }}\n", px, px));
-        css.push_str(&format!(".pl-{} {{ padding-left: {}px; }}\n", px, px));
-        css.push_str(&format!(".px-{} {{ padding-left: {}px; padding-right: {}px; }}\n", px, px, px));
-        css.push_str(&format!(".py-{} {{ padding-top: {}px; padding-bottom: {}px; }}\n", px, px, px));
+fn size_utilities(prefix: &str, property: &str, extras: &[(&str, &str)]) -> String {
+    let mut css = String::new();
+    for (name, value) in SPACING {
+        css.push_str(&rule(
+            &format!("{prefix}-{name}"),
+            &format!("{property}: {value};"),
+        ));
     }
-
+    for (name, value) in extras {
+        css.push_str(&rule(
+            &format!("{prefix}-{name}"),
+            &format!("{property}: {value};"),
+        ));
+    }
     css
 }
 
 pub fn generate_height_utilities() -> String {
-    let heights = vec![0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 56, 64];
-    let mut css = String::new();
-
-    for val in heights {
-        let px = val * 4;
-        css.push_str(&format!(".h-{} {{ height: {}px; }}\n", px, px));
-    }
-
-    css
+    size_utilities("h", "height", HEIGHT_EXTRAS)
 }
 
 pub fn generate_max_height_utilities() -> String {
-    let max_heights = vec![0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 56, 64];
-    let mut css = String::new();
-
-    for val in max_heights {
-        let px = val * 4;
-        css.push_str(&format!(".max-h-{} {{ max-height: {}px; }}\n", px, px));
-    }
-
+    let mut css = size_utilities("max-h", "max-height", HEIGHT_EXTRAS);
+    css.push_str(&rule("max-h-none", "max-height: none;"));
     css
 }
 
-
 pub fn generate_width_utilities() -> String {
-    let sizes = vec![0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 56, 64];
-    let mut css = String::new();
-
-    for size in sizes {
-        let px = size * 4;
-        css.push_str(&format!(".w-{} {{ width: {}px; }}\n", px, px));
-    }
-
-    css
+    size_utilities("w", "width", SIZING_EXTRAS)
 }
 
 pub fn generate_max_width_utilities() -> String {
-    let sizes = vec![
+    let mut css = String::new();
+    let sizes = [
+        ("none", "none"),
         ("xs", "20rem"),
         ("sm", "24rem"),
         ("md", "28rem"),
@@ -83,46 +88,84 @@ pub fn generate_max_width_utilities() -> String {
         ("3xl", "48rem"),
         ("4xl", "56rem"),
         ("5xl", "64rem"),
+        ("6xl", "72rem"),
+        ("7xl", "80rem"),
         ("full", "100%"),
+        ("min", "min-content"),
+        ("max", "max-content"),
+        ("fit", "fit-content"),
+        ("prose", "65ch"),
+        ("screen-sm", "640px"),
+        ("screen-md", "768px"),
+        ("screen-lg", "1024px"),
+        ("screen-xl", "1280px"),
+        ("screen-2xl", "1536px"),
     ];
 
-    let mut css = String::new();
-
     for (name, value) in sizes {
-        css.push_str(&format!(".max-w-{} {{ max-width: {}; }}\n", name, value));
+        css.push_str(&rule(
+            &format!("max-w-{name}"),
+            &format!("max-width: {value};"),
+        ));
     }
-
     css
 }
 
 pub fn generate_min_width_utilities() -> String {
-    let sizes = vec![
-        ("0", "0px"),
-        ("full", "100%"),
-        ("screen", "100vw"),
-    ];
-
     let mut css = String::new();
-
-    for (name, value) in sizes {
-        css.push_str(&format!(".min-w-{} {{ min-width: {}; }}\n", name, value));
-    }
-
+    css.push_str(&rule("min-w-0", "min-width: 0px;"));
+    css.push_str(&rule("min-w-full", "min-width: 100%;"));
+    css.push_str(&rule("min-w-min", "min-width: min-content;"));
+    css.push_str(&rule("min-w-max", "min-width: max-content;"));
+    css.push_str(&rule("min-w-fit", "min-width: fit-content;"));
     css
 }
 
 pub fn generate_min_height_utilities() -> String {
-    let sizes = vec![
-        ("0", "0px"),
-        ("full", "100%"),
-        ("screen", "100vh"),
-    ];
-
     let mut css = String::new();
+    css.push_str(&rule("min-h-0", "min-height: 0px;"));
+    css.push_str(&rule("min-h-full", "min-height: 100%;"));
+    css.push_str(&rule("min-h-screen", "min-height: 100vh;"));
+    css.push_str(&rule("min-h-min", "min-height: min-content;"));
+    css.push_str(&rule("min-h-max", "min-height: max-content;"));
+    css.push_str(&rule("min-h-fit", "min-height: fit-content;"));
+    css
+}
 
-    for (name, value) in sizes {
-        css.push_str(&format!(".min-h-{} {{ min-height: {}; }}\n", name, value));
+pub fn generate_gap_utilities() -> String {
+    let mut css = String::new();
+    for (name, value) in SPACING {
+        css.push_str(&rule(&format!("gap-{name}"), &format!("gap: {value};")));
+        css.push_str(&rule(
+            &format!("gap-x-{name}"),
+            &format!("column-gap: {value};"),
+        ));
+        css.push_str(&rule(
+            &format!("gap-y-{name}"),
+            &format!("row-gap: {value};"),
+        ));
     }
+    css
+}
 
+pub fn generate_space_utilities() -> String {
+    let mut css = String::new();
+    for (name, value) in SPACING {
+        if *name == "0" {
+            css.push_str(&rule("space-x-0", "margin-left: 0px;"));
+            css.push_str(&rule("space-y-0", "margin-top: 0px;"));
+            continue;
+        }
+        css.push_str(&format!(
+            ".space-x-{} > :not([hidden]) ~ :not([hidden]) {{ margin-left: {}; }}\n",
+            super::theme::escape_class(name),
+            value
+        ));
+        css.push_str(&format!(
+            ".space-y-{} > :not([hidden]) ~ :not([hidden]) {{ margin-top: {}; }}\n",
+            super::theme::escape_class(name),
+            value
+        ));
+    }
     css
 }

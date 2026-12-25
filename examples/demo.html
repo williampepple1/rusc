@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rusc CSS demo</title>
+    <link rel="stylesheet" href="../dist/output.css" />
+  </head>
+  <body class="bg-gray-50 text-gray-800 min-h-screen">
+    <main class="container px-4 py-8">
+      <header class="mb-8">
+        <p class="text-sm font-semibold text-blue-600 uppercase tracking-wide">Rusc CSS</p>
+        <h1 class="text-4xl font-bold text-gray-900 mt-2">Utility-first styles</h1>
+        <p class="mt-4 text-lg text-gray-600 max-w-2xl">
+          Hover the button, resize the window, and check the gradient card.
+        </p>
+      </header>
+
+      <section class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-8">
+        <article class="p-6 bg-white rounded-xl shadow border border-gray-200">
+          <h2 class="text-xl font-semibold mb-2">Spacing</h2>
+          <p class="text-gray-600">This card uses <code class="text-sm bg-gray-100 px-1 rounded">p-6</code> and a gray border.</p>
+        </article>
+        <article class="p-6 bg-white rounded-xl shadow border border-gray-200">
+          <h2 class="text-xl font-semibold mb-2">Hover</h2>
+          <button class="mt-2 px-4 py-2 bg-blue-500 text-white rounded-lg shadow hover:bg-blue-700 transition">
+            Hover me
+          </button>
+        </article>
+        <article class="p-6 rounded-xl shadow text-white bg-gradient-to-r from-red-400 via-purple-500 to-blue-500">
+          <h2 class="text-xl font-semibold mb-2">Gradient</h2>
+          <p>from-red-400 via-purple-500 to-blue-500</p>
+        </article>
+      </section>
+
+      <section class="p-6 bg-white rounded-xl shadow border border-gray-200">
+        <h2 class="text-xl font-semibold mb-4">Flex layout</h2>
+        <div class="flex flex-col md:flex-row gap-4 items-stretch">
+          <div class="flex-1 p-4 bg-green-100 text-green-800 rounded-lg">flex-1</div>
+          <div class="flex-1 p-4 bg-yellow-100 text-yellow-800 rounded-lg">flex-1</div>
+          <div class="flex-1 p-4 bg-pink-100 text-pink-800 rounded-lg">Stacks on small screens, row from md up</div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
